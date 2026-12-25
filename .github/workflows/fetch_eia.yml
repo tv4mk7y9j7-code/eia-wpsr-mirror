@@ -2,8 +2,10 @@ name: fetch-eia-weekly
 
 on:
   schedule:
-    # 每天 12:30 UTC（北京 20:30）兜底跑一次，覆盖常规周三发布的次日修正
+    # 每天 12:30 UTC（北京 20:30）兜底跑
     - cron: "30 12 * * *"
+    # 每天 23:05 UTC（北京次日 07:05）补跑，赶在各板块北京 07:15 任务前就绪
+    - cron: "5 23 * * *"
     # 每周三 15:40 UTC（北京 23:40，EIA 10:30 ET 发布后 10 分钟）抢发最新周
     - cron: "40 15 * * 3"
   workflow_dispatch: {}
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,19 +30,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch EIA series from official API
+      - name: Fetch EIA series and WPSR from official sources
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: python fetch_eia_cloud.py
 
-      - name: Commit updated CSV and manifest if changed
+      - name: Commit updated data files if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/wcestus1.csv data/wcrrius2.csv data/manifest.json
+          git add data/
           if git diff --cached --quiet; then
-            echo "No changes in EIA CSVs"
+            echo "No changes in EIA data files"
           else
-            git commit -m "chore(data): update EIA weekly series"
+            git commit -m "chore(data): update EIA series and modern WPSR tables"
             git push
           fi
