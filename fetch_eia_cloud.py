@@ -58,6 +58,22 @@ P3_API_SERIES = [
 WPSR_MODERN_FILES = ["psw01.2.csv", "psw02.2.csv", "psw03.2.csv"]
 P8_DAILY = ["RBRTE", "RWTC"]
 
+# 新版 WPSR 全部 27 个 Weekly 字段对应的真实周频 API v2 来源（按路由分组，每组一次请求）
+# 用途：给本地提供精确的上期历史值（避免用「当期 − 舍入后的周变化」反推上期造成 0.001 偏差）
+WPSR_WEEKLY_API_GROUPS = [
+    ("petroleum/sum/sndw", ["WCRFPUS2", "WCRNTUS2", "WCRIMUS2", "WCREXUS2", "WCRRIUS2"]),
+    ("petroleum/stoc/wstk", ["WCESTP11", "WCESTP21", "WCESTP31", "WCESTP41", "WCESTP51",
+                             "W_EPC0_SKA_NUS_MBBL", "WCESTUS1", "WCSSTUS1",
+                             "W_EPC0_SAX_YCUOK_MBBL", "WGTSTUS1", "WDISTUS1"]),
+    ("petroleum/move/wimpc", [
+        "W_EPC0_IM0_NUS-NCA_MBBLD", "W_EPC0_IM0_NUS-NMX_MBBLD", "W_EPC0_IM0_NUS-NSA_MBBLD",
+        "W_EPC0_IM0_NUS-NVE_MBBLD", "W_EPC0_IM0_NUS-NIZ_MBBLD", "W_EPC0_IM0_NUS-NBR_MBBLD",
+        "W_EPC0_IM0_NUS-NCO_MBBLD", "W_EPC0_IM0_NUS-NNI_MBBLD", "W_EPC0_IM0_NUS-NGY_MBBLD",
+        "W_EPC0_IM0_NUS-NAR_MBBLD",
+    ]),
+    ("petroleum/pnp/wiup", ["WPULEUS3"]),
+]
+
 
 def redact(text, secret):
     s = str(text)
@@ -124,6 +140,37 @@ def valid_num(v):
         return None
 
 
+def fetch_api_multi(route, sids, frequency, length, key):
+    """一次请求带多个 facets[series][]，按 series 分组并按 period 降序截取 length 期。"""
+    params = [("api_key", key), ("frequency", frequency), ("data[0]", "value")]
+    for s in sids:
+        params.append(("facets[series][]", s))
+    params += [("sort[0][column]", "period"), ("sort[0][direction]", "desc"),
+               ("length", str(length * len(sids) + 50))]
+    url = f"{BASE}/{route}/data/?{urllib.parse.urlencode(params)}"
+    req = urllib.request.Request(url, headers={"User-Agent": "github-actions-eia-bridge/2.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            j = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        b = e.read(1000).decode("utf-8", errors="replace")
+        raise RuntimeError(f"API multi {route} HTTP {e.code}: {redact(b, key)}") from e
+    resp = j.get("response") or {}
+    batch = resp.get("data") or []
+    grouped = {s: [] for s in sids}
+    for item in batch:
+        s = item.get("series")
+        if s in grouped:
+            grouped[s].append(item)
+    out = {}
+    for s in sids:
+        rows = sorted(grouped[s], key=lambda r: str(r.get("period") or ""), reverse=True)[:length]
+        if len(rows) < 3:
+            raise RuntimeError(f"API multi {route}/{s} 返回期数不足 {len(rows)}")
+        out[s] = rows
+    return out
+
+
 def parse_csv_text(raw_bytes, label):
     txt = raw_bytes.decode("utf-8-sig", errors="strict")
     head = txt[:400].lower()
@@ -152,6 +199,7 @@ def main():
         "source_tier": "official_primary_eia",
         "series": {},
         "p3_api_v2": {},
+        "p3_wpsr_api": {},
         "wpsr": {},
         "p8_eia": {},
     }
@@ -272,6 +320,37 @@ def main():
     if wpsr_week != p3_latest_period[:10]:
         raise RuntimeError(f"WPSR 周 {wpsr_week} 与 API 周 {p3_latest_period} 不一致")
     print(f"[OK] 云端交叉核对通过：WPSR 与 API 同为 {wpsr_week}，WCESTUS1={wcestus_csv_v}")
+
+    # 拉取 27 个 Weekly 字段的真实周频历史并做 CSV/API 当期值一致性核对
+    weekly_hist = {}
+    for route, sids in WPSR_WEEKLY_API_GROUPS:
+        part = fetch_api_multi(route, sids, "weekly", 6, key)
+        weekly_hist.update(part)
+        print(f"[OK] WPSR 周频 API {route} {len(sids)} 序列")
+
+    csv_weekly_by_sk = {}
+    for fname in WPSR_MODERN_FILES:
+        rows = parse_csv_text(staged_files[f"data/wpsr/{fname}"], fname)
+        for r in rows:
+            if str(r.get("Frequency")) == "Weekly":
+                csv_weekly_by_sk[str(r["Sourcekey"])] = r
+
+    for sids_grp in [s for _, ss in WPSR_WEEKLY_API_GROUPS for s in ss]:
+        rows = weekly_hist[sids_grp]
+        last_p = str(rows[0]["period"])[:10]
+        if last_p != wpsr_week:
+            raise RuntimeError(f"周频 API {sids_grp} 最新期 {last_p} 与 WPSR CSV 周 {wpsr_week} 不一致")
+        cr = csv_weekly_by_sk.get(sids_grp)
+        if cr:
+            cv = float(str(cr["Value"]).replace(",", ""))
+            av = float(rows[0]["value"])
+            if abs(cv - av) > 1e-6:
+                raise RuntimeError(f"{sids_grp} CSV 当期值 {cv} 与 API 当期值 {av} 不等，拒绝写桥")
+        rel = f"data/p3_wpsr_api/{sids_grp}.json"
+        staged_files[rel] = json.dumps({"response": {"data": rows}}, ensure_ascii=False).encode("utf-8")
+        manifest["p3_wpsr_api"][sids_grp] = {"path": rel, "rows": len(rows), "last": last_p, "latest_value": rows[0]["value"]}
+    manifest["wpsr"]["weekly_api_count"] = len(manifest["p3_wpsr_api"])
+    print(f"[OK] 27 个 Weekly 字段 API 历史全部就绪且与 CSV 当期值一致（共 {len(manifest['p3_wpsr_api'])} 个）")
 
     staged_files["data/wpsr/release_dates.json"] = json.dumps({
         "release_dates": release_dates,
