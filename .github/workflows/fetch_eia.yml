@@ -1,0 +1,46 @@
+name: fetch-eia-weekly
+
+on:
+  schedule:
+    # 每天 12:30 UTC（北京 20:30）兜底跑一次，覆盖常规周三发布的次日修正
+    - cron: "30 12 * * *"
+    # 每周三 15:40 UTC（北京 23:40，EIA 10:30 ET 发布后 10 分钟）抢发最新周
+    - cron: "40 15 * * 3"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eia-weekly-bridge
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch EIA series from official API
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: python fetch_eia_cloud.py
+
+      - name: Commit updated CSV and manifest if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/wcestus1.csv data/wcrrius2.csv data/manifest.json
+          if git diff --cached --quiet; then
+            echo "No changes in EIA CSVs"
+          else
+            git commit -m "chore(data): update EIA weekly series"
+            git push
+          fi
