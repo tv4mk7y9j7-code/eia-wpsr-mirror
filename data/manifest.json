@@ -1,7 +1,7 @@
 {
  "bridge_version": "2.0",
- "generated_at_utc": "2026-12-25T03:06:43+00:00",
- "github_sha": "dd8d6dc1aef3d65d2a7c0b6a09e7ff8d9ee8aaf9",
+ "generated_at_utc": "2026-12-25T03:11:03+00:00",
+ "github_sha": "f343f922a5a006885af773699af98c48bb85f1f7",
  "source": "EIA Open Data API v2 & official WPSR CSV (official primary, via GitHub Actions runner)",
  "source_tier": "official_primary_eia",
  "series": {
@@ -76,6 +76,170 @@
    "title": "U.S. Percent Utilization of Refinery Operable Capacity"
   }
  },
+ "p3_wpsr_api": {
+  "WCRFPUS2": {
+   "path": "data/p3_wpsr_api/WCRFPUS2.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "14194"
+  },
+  "WCRNTUS2": {
+   "path": "data/p3_wpsr_api/WCRNTUS2.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "2492"
+  },
+  "WCRIMUS2": {
+   "path": "data/p3_wpsr_api/WCRIMUS2.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "6453"
+  },
+  "WCREXUS2": {
+   "path": "data/p3_wpsr_api/WCREXUS2.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "3961"
+  },
+  "WCRRIUS2": {
+   "path": "data/p3_wpsr_api/WCRRIUS2.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "17483"
+  },
+  "WCESTP11": {
+   "path": "data/p3_wpsr_api/WCESTP11.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "7666"
+  },
+  "WCESTP21": {
+   "path": "data/p3_wpsr_api/WCESTP21.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "105516"
+  },
+  "WCESTP31": {
+   "path": "data/p3_wpsr_api/WCESTP31.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "243247"
+  },
+  "WCESTP41": {
+   "path": "data/p3_wpsr_api/WCESTP41.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "24999"
+  },
+  "WCESTP51": {
+   "path": "data/p3_wpsr_api/WCESTP51.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "41881"
+  },
+  "W_EPC0_SKA_NUS_MBBL": {
+   "path": "data/p3_wpsr_api/W_EPC0_SKA_NUS_MBBL.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "2859"
+  },
+  "WCESTUS1": {
+   "path": "data/p3_wpsr_api/WCESTUS1.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "423309"
+  },
+  "WCSSTUS1": {
+   "path": "data/p3_wpsr_api/WCSSTUS1.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "259447"
+  },
+  "W_EPC0_SAX_YCUOK_MBBL": {
+   "path": "data/p3_wpsr_api/W_EPC0_SAX_YCUOK_MBBL.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "25452"
+  },
+  "WGTSTUS1": {
+   "path": "data/p3_wpsr_api/WGTSTUS1.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "227221"
+  },
+  "WDISTUS1": {
+   "path": "data/p3_wpsr_api/WDISTUS1.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "115001"
+  },
+  "W_EPC0_IM0_NUS-NCA_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NCA_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "4086"
+  },
+  "W_EPC0_IM0_NUS-NMX_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NMX_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "217"
+  },
+  "W_EPC0_IM0_NUS-NSA_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NSA_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "220"
+  },
+  "W_EPC0_IM0_NUS-NVE_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NVE_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "588"
+  },
+  "W_EPC0_IM0_NUS-NIZ_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NIZ_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "46"
+  },
+  "W_EPC0_IM0_NUS-NBR_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NBR_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "220"
+  },
+  "W_EPC0_IM0_NUS-NCO_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NCO_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "155"
+  },
+  "W_EPC0_IM0_NUS-NNI_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NNI_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "86"
+  },
+  "W_EPC0_IM0_NUS-NGY_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NGY_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "224"
+  },
+  "W_EPC0_IM0_NUS-NAR_MBBLD": {
+   "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NAR_MBBLD.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "151"
+  },
+  "WPULEUS3": {
+   "path": "data/p3_wpsr_api/WPULEUS3.json",
+   "rows": 6,
+   "last": "2026-12-18",
+   "latest_value": "98.2"
+  }
+ },
  "wpsr": {
   "psw01.2.csv": {
    "path": "data/wpsr/psw01.2.csv",
@@ -92,6 +256,7 @@
    "n_rows": 30,
    "bytes": 4141
   },
+  "weekly_api_count": 27,
   "release_dates": {
    "path": "data/wpsr/release_dates.json",
    "week": "2026-12-18",
