@@ -1,9 +1,9 @@
 {
- "bridge_version": "1.0",
- "generated_at_utc": "2026-12-25T02:32:02+00:00",
- "github_sha": "fd865bd7ca57981da71a7388d93f997d4cf9e89e",
- "source": "EIA Open Data API v2 (official primary, via GitHub Actions runner)",
- "source_tier": "official_primary_eia_api_v2",
+ "bridge_version": "2.0",
+ "generated_at_utc": "2026-12-25T03:06:43+00:00",
+ "github_sha": "dd8d6dc1aef3d65d2a7c0b6a09e7ff8d9ee8aaf9",
+ "source": "EIA Open Data API v2 & official WPSR CSV (official primary, via GitHub Actions runner)",
+ "source_tier": "official_primary_eia",
  "series": {
   "WCESTUS1": {
    "csv": "data/wcestus1.csv",
@@ -15,8 +15,8 @@
    "last": "2026-12-18",
    "age_days": 7,
    "latest_value": 423309.0,
-   "sha256_csv": "27b1b3f235c56703ded72a4086962f4c529eab9cc6393c4de418d599917aba58",
-   "api_route": "petroleum/stoc/wstk"
+   "api_route": "petroleum/stoc/wstk",
+   "sha256_csv": "27b1b3f235c56703ded72a4086962f4c529eab9cc6393c4de418d599917aba58"
   },
   "WCRRIUS2": {
    "csv": "data/wcrrius2.csv",
@@ -28,8 +28,90 @@
    "last": "2026-12-18",
    "age_days": 7,
    "latest_value": 17483.0,
-   "sha256_csv": "68d125f3e8efff1e5a3cac33f38ecf86dab394f41af8ca5a92a10bdfecb18ec1",
-   "api_route": "petroleum/pnp/wiup"
+   "api_route": "petroleum/pnp/wiup",
+   "sha256_csv": "68d125f3e8efff1e5a3cac33f38ecf86dab394f41af8ca5a92a10bdfecb18ec1"
+  }
+ },
+ "p3_api_v2": {
+  "WCESTUS1": {
+   "path": "data/p3_api_v2/WCESTUS1.json",
+   "rows": 60,
+   "last": "2026-12-18",
+   "latest_value": "423309",
+   "title": "U.S. Ending Stocks excluding SPR of Crude Oil (Thousand Barrels)"
+  },
+  "WCSSTUS1": {
+   "path": "data/p3_api_v2/WCSSTUS1.json",
+   "rows": 60,
+   "last": "2026-12-18",
+   "latest_value": "259447",
+   "title": "U.S. Ending Stocks of Crude Oil in SPR (Thousand Barrels)"
+  },
+  "W_EPC0_SAX_YCUOK_MBBL": {
+   "path": "data/p3_api_v2/W_EPC0_SAX_YCUOK_MBBL.json",
+   "rows": 60,
+   "last": "2026-12-18",
+   "latest_value": "25452",
+   "title": "Cushing, OK Ending Stocks excluding SPR of Crude Oil (Thousand Barrels)"
+  },
+  "WGTSTUS1": {
+   "path": "data/p3_api_v2/WGTSTUS1.json",
+   "rows": 60,
+   "last": "2026-12-18",
+   "latest_value": "227221",
+   "title": "U.S. Ending Stocks of Total Gasoline (Thousand Barrels)"
+  },
+  "WDISTUS1": {
+   "path": "data/p3_api_v2/WDISTUS1.json",
+   "rows": 60,
+   "last": "2026-12-18",
+   "latest_value": "115001",
+   "title": "U.S. Ending Stocks of Distillate Fuel Oil (Thousand Barrels)"
+  },
+  "WPULEUS3": {
+   "path": "data/p3_api_v2/WPULEUS3.json",
+   "rows": 60,
+   "last": "2026-12-18",
+   "latest_value": "98.2",
+   "title": "U.S. Percent Utilization of Refinery Operable Capacity"
+  }
+ },
+ "wpsr": {
+  "psw01.2.csv": {
+   "path": "data/wpsr/psw01.2.csv",
+   "n_rows": 168,
+   "bytes": 26978
+  },
+  "psw02.2.csv": {
+   "path": "data/wpsr/psw02.2.csv",
+   "n_rows": 1785,
+   "bytes": 329898
+  },
+  "psw03.2.csv": {
+   "path": "data/wpsr/psw03.2.csv",
+   "n_rows": 30,
+   "bytes": 4141
+  },
+  "release_dates": {
+   "path": "data/wpsr/release_dates.json",
+   "week": "2026-12-18",
+   "release_date": "2026-12-23"
+  }
+ },
+ "p8_eia": {
+  "RBRTE": {
+   "path": "data/p8_eia/RBRTE.json",
+   "rows": 90,
+   "last": "2026-12-22",
+   "latest_close": 93.05,
+   "title": "Europe Brent Spot Price FOB (Dollars per Barrel)"
+  },
+  "RWTC": {
+   "path": "data/p8_eia/RWTC.json",
+   "rows": 90,
+   "last": "2026-12-22",
+   "latest_close": 86.64,
+   "title": "Cushing, OK WTI Spot Price FOB (Dollars per Barrel)"
   }
  }
 }
