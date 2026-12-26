@@ -1,7 +1,7 @@
 {
  "bridge_version": "2.0",
- "generated_at_utc": "2026-12-25T23:36:56+00:00",
- "github_sha": "d9be41a512845904bf4abe024bae5d527bbb0807",
+ "generated_at_utc": "2026-12-26T13:20:37+00:00",
+ "github_sha": "a41c1518263ac3396169161f709666ff4b50c99d",
  "source": "EIA Open Data API v2 & official WPSR CSV (official primary, via GitHub Actions runner)",
  "source_tier": "official_primary_eia",
  "series": {
@@ -13,7 +13,7 @@
    "skipped_rows": 0,
    "first": "1982-08-20",
    "last": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "latest_value": 423309.0,
    "api_route": "petroleum/stoc/wstk",
    "sha256_csv": "27b1b3f235c56703ded72a4086962f4c529eab9cc6393c4de418d599917aba58"
@@ -26,7 +26,7 @@
    "skipped_rows": 0,
    "first": "1982-08-20",
    "last": "2026-12-18",
-   "age_days": 7,
+   "age_days": 8,
    "latest_value": 17483.0,
    "api_route": "petroleum/pnp/wiup",
    "sha256_csv": "68d125f3e8efff1e5a3cac33f38ecf86dab394f41af8ca5a92a10bdfecb18ec1"
