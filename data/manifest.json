@@ -1,7 +1,7 @@
 {
  "bridge_version": "2.0",
- "generated_at_utc": "2026-12-30T13:30:02+00:00",
- "github_sha": "b6c0777b946097a6344cb0e2be3fe9572c6372f4",
+ "generated_at_utc": "2026-12-31T13:30:14+00:00",
+ "github_sha": "07d3b68893ddb7dacdfb3934f910e446bc5eb9c4",
  "source": "EIA Open Data API v2 & official WPSR CSV (official primary, via GitHub Actions runner)",
  "source_tier": "official_primary_eia",
  "series": {
@@ -9,70 +9,70 @@
    "csv": "data/wcestus1.csv",
    "col": "stocks_kbbl",
    "title": "U.S. Ending Stocks excluding SPR of Crude Oil (Thousand Barrels)",
-   "n_rows": 2308,
+   "n_rows": 2309,
    "skipped_rows": 0,
    "first": "1982-08-20",
-   "last": "2026-12-18",
-   "age_days": 12,
-   "latest_value": 423309.0,
+   "last": "2026-12-25",
+   "age_days": 6,
+   "latest_value": 428269.0,
    "api_route": "petroleum/stoc/wstk",
-   "sha256_csv": "27b1b3f235c56703ded72a4086962f4c529eab9cc6393c4de418d599917aba58"
+   "sha256_csv": "c7d5918f0adda271e240a4b4b9adf8cff1278a941980b22b104c7b7c146c776c"
   },
   "WCRRIUS2": {
    "csv": "data/wcrrius2.csv",
    "col": "inputs_kbd",
    "title": "U.S. Refiner Net Input of Crude Oil (Thousand Barrels per Day)",
-   "n_rows": 2308,
+   "n_rows": 2309,
    "skipped_rows": 0,
    "first": "1982-08-20",
-   "last": "2026-12-18",
-   "age_days": 12,
-   "latest_value": 17483.0,
+   "last": "2026-12-25",
+   "age_days": 6,
+   "latest_value": 17258.0,
    "api_route": "petroleum/pnp/wiup",
-   "sha256_csv": "68d125f3e8efff1e5a3cac33f38ecf86dab394f41af8ca5a92a10bdfecb18ec1"
+   "sha256_csv": "0798a315b94a86355aa4c4409d8ca6862e1b5403e6823c5c7b51a2b9fa896b88"
   }
  },
  "p3_api_v2": {
   "WCESTUS1": {
    "path": "data/p3_api_v2/WCESTUS1.json",
    "rows": 60,
-   "last": "2026-12-18",
-   "latest_value": "423309",
+   "last": "2026-12-25",
+   "latest_value": "428269",
    "title": "U.S. Ending Stocks excluding SPR of Crude Oil (Thousand Barrels)"
   },
   "WCSSTUS1": {
    "path": "data/p3_api_v2/WCSSTUS1.json",
    "rows": 60,
-   "last": "2026-12-18",
-   "latest_value": "259447",
+   "last": "2026-12-25",
+   "latest_value": "255741",
    "title": "U.S. Ending Stocks of Crude Oil in SPR (Thousand Barrels)"
   },
   "W_EPC0_SAX_YCUOK_MBBL": {
    "path": "data/p3_api_v2/W_EPC0_SAX_YCUOK_MBBL.json",
    "rows": 60,
-   "last": "2026-12-18",
-   "latest_value": "25452",
+   "last": "2026-12-25",
+   "latest_value": "25413",
    "title": "Cushing, OK Ending Stocks excluding SPR of Crude Oil (Thousand Barrels)"
   },
   "WGTSTUS1": {
    "path": "data/p3_api_v2/WGTSTUS1.json",
    "rows": 60,
-   "last": "2026-12-18",
-   "latest_value": "227221",
+   "last": "2026-12-25",
+   "latest_value": "226758",
    "title": "U.S. Ending Stocks of Total Gasoline (Thousand Barrels)"
   },
   "WDISTUS1": {
    "path": "data/p3_api_v2/WDISTUS1.json",
    "rows": 60,
-   "last": "2026-12-18",
-   "latest_value": "115001",
+   "last": "2026-12-25",
+   "latest_value": "119384",
    "title": "U.S. Ending Stocks of Distillate Fuel Oil (Thousand Barrels)"
   },
   "WPULEUS3": {
    "path": "data/p3_api_v2/WPULEUS3.json",
    "rows": 60,
-   "last": "2026-12-18",
-   "latest_value": "98.2",
+   "last": "2026-12-25",
+   "latest_value": "97.3",
    "title": "U.S. Percent Utilization of Refinery Operable Capacity"
   }
  },
@@ -80,202 +80,202 @@
   "WCRFPUS2": {
    "path": "data/p3_wpsr_api/WCRFPUS2.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "14194"
+   "last": "2026-12-25",
+   "latest_value": "14156"
   },
   "WCRNTUS2": {
    "path": "data/p3_wpsr_api/WCRNTUS2.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "2492"
+   "last": "2026-12-25",
+   "latest_value": "2157"
   },
   "WCRIMUS2": {
    "path": "data/p3_wpsr_api/WCRIMUS2.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "6453"
+   "last": "2026-12-25",
+   "latest_value": "6033"
   },
   "WCREXUS2": {
    "path": "data/p3_wpsr_api/WCREXUS2.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "3961"
+   "last": "2026-12-25",
+   "latest_value": "3876"
   },
   "WCRRIUS2": {
    "path": "data/p3_wpsr_api/WCRRIUS2.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "17483"
+   "last": "2026-12-25",
+   "latest_value": "17258"
   },
   "WCESTP11": {
    "path": "data/p3_wpsr_api/WCESTP11.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "7666"
+   "last": "2026-12-25",
+   "latest_value": "7257"
   },
   "WCESTP21": {
    "path": "data/p3_wpsr_api/WCESTP21.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "105516"
+   "last": "2026-12-25",
+   "latest_value": "106559"
   },
   "WCESTP31": {
    "path": "data/p3_wpsr_api/WCESTP31.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "243247"
+   "last": "2026-12-25",
+   "latest_value": "244675"
   },
   "WCESTP41": {
    "path": "data/p3_wpsr_api/WCESTP41.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "24999"
+   "last": "2026-12-25",
+   "latest_value": "24887"
   },
   "WCESTP51": {
    "path": "data/p3_wpsr_api/WCESTP51.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "41881"
+   "last": "2026-12-25",
+   "latest_value": "44892"
   },
   "W_EPC0_SKA_NUS_MBBL": {
    "path": "data/p3_wpsr_api/W_EPC0_SKA_NUS_MBBL.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "2859"
+   "last": "2026-12-25",
+   "latest_value": "5420"
   },
   "WCESTUS1": {
    "path": "data/p3_wpsr_api/WCESTUS1.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "423309"
+   "last": "2026-12-25",
+   "latest_value": "428269"
   },
   "WCSSTUS1": {
    "path": "data/p3_wpsr_api/WCSSTUS1.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "259447"
+   "last": "2026-12-25",
+   "latest_value": "255741"
   },
   "W_EPC0_SAX_YCUOK_MBBL": {
    "path": "data/p3_wpsr_api/W_EPC0_SAX_YCUOK_MBBL.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "25452"
+   "last": "2026-12-25",
+   "latest_value": "25413"
   },
   "WGTSTUS1": {
    "path": "data/p3_wpsr_api/WGTSTUS1.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "227221"
+   "last": "2026-12-25",
+   "latest_value": "226758"
   },
   "WDISTUS1": {
    "path": "data/p3_wpsr_api/WDISTUS1.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "115001"
+   "last": "2026-12-25",
+   "latest_value": "119384"
   },
   "W_EPC0_IM0_NUS-NCA_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NCA_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "4086"
+   "last": "2026-12-25",
+   "latest_value": "4120"
   },
   "W_EPC0_IM0_NUS-NMX_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NMX_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "217"
+   "last": "2026-12-25",
+   "latest_value": "303"
   },
   "W_EPC0_IM0_NUS-NSA_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NSA_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "220"
+   "last": "2026-12-25",
+   "latest_value": "0"
   },
   "W_EPC0_IM0_NUS-NVE_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NVE_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "588"
+   "last": "2026-12-25",
+   "latest_value": "344"
   },
   "W_EPC0_IM0_NUS-NIZ_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NIZ_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "46"
+   "last": "2026-12-25",
+   "latest_value": "10"
   },
   "W_EPC0_IM0_NUS-NBR_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NBR_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "220"
+   "last": "2026-12-25",
+   "latest_value": "429"
   },
   "W_EPC0_IM0_NUS-NCO_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NCO_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "155"
+   "last": "2026-12-25",
+   "latest_value": "144"
   },
   "W_EPC0_IM0_NUS-NNI_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NNI_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "86"
+   "last": "2026-12-25",
+   "latest_value": "136"
   },
   "W_EPC0_IM0_NUS-NGY_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NGY_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "224"
+   "last": "2026-12-25",
+   "latest_value": "215"
   },
   "W_EPC0_IM0_NUS-NAR_MBBLD": {
    "path": "data/p3_wpsr_api/W_EPC0_IM0_NUS-NAR_MBBLD.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "151"
+   "last": "2026-12-25",
+   "latest_value": "39"
   },
   "WPULEUS3": {
    "path": "data/p3_wpsr_api/WPULEUS3.json",
    "rows": 6,
-   "last": "2026-12-18",
-   "latest_value": "98.2"
+   "last": "2026-12-25",
+   "latest_value": "97.3"
   }
  },
  "wpsr": {
   "psw01.2.csv": {
    "path": "data/wpsr/psw01.2.csv",
    "n_rows": 168,
-   "bytes": 26978
+   "bytes": 26976
   },
   "psw02.2.csv": {
    "path": "data/wpsr/psw02.2.csv",
    "n_rows": 1785,
-   "bytes": 329898
+   "bytes": 329984
   },
   "psw03.2.csv": {
    "path": "data/wpsr/psw03.2.csv",
    "n_rows": 30,
-   "bytes": 4141
+   "bytes": 4144
   },
   "weekly_api_count": 27,
   "release_dates": {
    "path": "data/wpsr/release_dates.json",
-   "week": "2026-12-18",
-   "release_date": "2026-12-23"
+   "week": "2026-12-25",
+   "release_date": "2026-12-30"
   }
  },
  "p8_eia": {
   "RBRTE": {
    "path": "data/p8_eia/RBRTE.json",
    "rows": 90,
-   "last": "2026-12-22",
-   "latest_close": 93.05,
+   "last": "2026-12-29",
+   "latest_close": 88.09,
    "title": "Europe Brent Spot Price FOB (Dollars per Barrel)"
   },
   "RWTC": {
    "path": "data/p8_eia/RWTC.json",
    "rows": 90,
-   "last": "2026-12-22",
-   "latest_close": 86.64,
+   "last": "2026-12-29",
+   "latest_close": 80.9,
    "title": "Cushing, OK WTI Spot Price FOB (Dollars per Barrel)"
   }
  }
