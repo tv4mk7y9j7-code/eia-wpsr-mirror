@@ -1,7 +1,7 @@
 {
  "bridge_version": "2.0",
- "generated_at_utc": "2027-01-01T13:29:25+00:00",
- "github_sha": "46b3156577a3a648a45eeb1d9e2d6b613b86f222",
+ "generated_at_utc": "2027-01-01T23:36:09+00:00",
+ "github_sha": "63db8b15d65c23897f1e7241564f1d47a1e50dce",
  "source": "EIA Open Data API v2 & official WPSR CSV (official primary, via GitHub Actions runner)",
  "source_tier": "official_primary_eia",
  "series": {
